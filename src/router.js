@@ -1,4 +1,4 @@
-import { LandingPage } from "./app/page.js";
+import { LandingPage, initLandingPageEffects} from "./app/page.js";
 import { UseInjectStyle } from "./utils/useinjecstyle.js";
 
 
