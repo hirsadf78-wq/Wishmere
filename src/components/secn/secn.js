@@ -1,5 +1,9 @@
 export function secn(bg) {
-    const secn = document.querySelector(".secn")
 
-    secn.style.backgroundImage = "url('/src/assets/img/" + bg + "')"
+    const section = document.querySelector(".secn");
+
+    if (!section) return;
+
+    section.style.backgroundImage =
+        `url("/src/assets/img/${bg}")`;
 }

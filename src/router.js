@@ -1,17 +1,19 @@
-import { LandingPage, initLandingPageEffects} from "./app/page.js";
+
+import {LandingPage,initLandingPageEffects} from "./app/page.js";
+
 import { UseInjectStyle } from "./utils/useinjecstyle.js";
 
+const root = document.getElementById("root");
 
-const root = document.getElementById('root');
+function routerPipeline() {
 
-function routerPipeline(){
-    root.innerHTML = LandingPage()
-    initLandingPageEffects()
-    
+    UseInjectStyle();
+
+    root.innerHTML = LandingPage();
+
+    initLandingPageEffects();
 }
 
-
-document.addEventListener("DOMContentLoaded" , () =>{
-    routerPipeline()
-    
-})
+document.addEventListener("DOMContentLoaded", () => {
+    routerPipeline();
+});
