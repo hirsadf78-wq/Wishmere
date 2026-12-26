@@ -1,0 +1,17 @@
+@font-face {
+    font-family: press;
+    src: url(/src/assets/font/pressstart\ 2d/PressStart2P-Regular.ttf);
+   
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: press;
+}
+
+
+#root{
+    width: 100%;
+    height: 100vh;
+}
