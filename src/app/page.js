@@ -14,4 +14,5 @@ export  function LandingPage(){
 
 export function initLandingPageEffects(){
     secn(bgData[0].bg)
+    UseInjectStyle()
 }

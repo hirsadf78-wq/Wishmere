@@ -7,10 +7,11 @@ const root = document.getElementById('root');
 function routerPipeline(){
     root.innerHTML = LandingPage()
     initLandingPageEffects()
+    
 }
 
 
 document.addEventListener("DOMContentLoaded" , () =>{
     routerPipeline()
-    UseInjectStyle()
+    
 })
