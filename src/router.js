@@ -5,13 +5,22 @@ import { UseInjectStyle } from "./utils/useinjecstyle.js";
 
 const root = document.getElementById("root");
 
+let sec = d;
+let init = d;
+
 async function  routerPipeline() {
 
     UseInjectStyle();
+    
+    root.innerHTML = await sec();
 
-    root.innerHTML = await LandingPage();
+   await init();
+}
 
-   await initLandingPageEffects();
+export function navigation(secc,initi){
+    sec = secc;
+    init = initi;
+
 }
 
 document.addEventListener("DOMContentLoaded", () => {

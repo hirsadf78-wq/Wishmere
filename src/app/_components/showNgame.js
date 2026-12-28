@@ -19,16 +19,17 @@ export function showNgame() {
 
 export function useShowgameeffects() {
 
-    const music = new Audio(
-        "/assets/music/instrumental_gta_san_andreas.mp3"
-    );
+    // const music = new Audio(
+    //     "/src/assets/music/instrumental_gta_san_andreas.mp3"
+    // );
 
-    music.volume = 0.5;
-    music.loop = true;
+    // music.volume = 0.2;
+    
+    // music.loop = true;
+    // music.currentTime = 15;
 
-    music.play().catch(error => {
-        console.error("Music playback failed:", error);
-    });
+    // music.play()
+
 
 }
 
