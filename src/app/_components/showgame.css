@@ -1,0 +1,24 @@
+.showNgame{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    /* border:10px solid rgb(191, 5, 5); */
+    background: url(../../assets/img/Analysis\ output\ 1.png) no-repeat  50% 8%;
+    background-size: 65%;
+    justify-content: center;
+    align-items: center;
+
+}
+.start-game{
+    color: white;
+    margin-top: 300px;
+    font-size: 25px;
+    animation: fadeIn 1.5s alternate infinite;
+}
+
+
+@keyframes fadeIn {
+    from { opacity: 0.2; }
+    to { opacity: 0.9; }
+}

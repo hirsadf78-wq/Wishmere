@@ -1,4 +1,5 @@
 import { secn } from "../components/secn/secn.js";
+import{ showNgame,useShowgameeffects } from "./_components/showNgame.js";
 
  let bgData = [];
 
@@ -8,11 +9,12 @@ export async function LandingPage() {
 
     return `
         <section class="secn">
-            <h1>WISHMERE</h1>
+            ${showNgame()}
         </section>
     `;
 }
 
 export function initLandingPageEffects() {
     secn(bgData[0].bg);
+    useShowgameeffects();
 }
