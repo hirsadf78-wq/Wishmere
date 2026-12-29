@@ -1,4 +1,7 @@
+import { navigation } from "../../router.js";
 import { InjectStyle } from "../../utils/injectstyle.js";
+import { gamePage , UseGameEffects } from "../gamePage/page.js";
+
 
 InjectStyle("src/app/_components/showgame.css","show-game-css");
 
@@ -19,18 +22,7 @@ export function showNgame() {
 
 export function useShowgameeffects() {
 
-    // const music = new Audio(
-    //     "/src/assets/music/instrumental_gta_san_andreas.mp3"
-    // );
-
-    // music.volume = 0.2;
     
-    // music.loop = true;
-    // music.currentTime = 15;
-
-    // music.play()
-
-
 }
 
 

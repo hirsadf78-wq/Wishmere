@@ -5,8 +5,8 @@ import { UseInjectStyle } from "./utils/useinjecstyle.js";
 
 const root = document.getElementById("root");
 
-let sec = d;
-let init = d;
+let sec = LandingPage;
+let init = initLandingPageEffects;
 
 async function  routerPipeline() {
 
@@ -20,6 +20,7 @@ async function  routerPipeline() {
 export function navigation(secc,initi){
     sec = secc;
     init = initi;
+    routerPipeline();
 
 }
 
