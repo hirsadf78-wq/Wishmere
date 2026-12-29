@@ -1,14 +1,5 @@
 [
-    { "id": 1, "name": "MEADOW", "unlocked": true, "done": true },
-    { "id": 2, "name": "FOREST", "unlocked": true, "done": true },
-    { "id": 3, "name": "CAVE", "unlocked": true, "done": false },
-    { "id": 4, "name": "DESERT", "unlocked": false, "done": false },
-    { "id": 5, "name": "SNOW", "unlocked": false, "done": false },
-    { "id": 6, "name": "VOLCANO", "unlocked": false, "done": false },
-    { "id": 7, "name": "MEADOW", "unlocked": true, "done": true },
-    { "id": 77, "name": "FOREST", "unlocked": true, "done": true },
-    { "id": 53, "name": "CAVE", "unlocked": true, "done": false },
-    { "id": 45, "name": "DESERT", "unlocked": false, "done": false },
-    { "id": 53, "name": "SNOW", "unlocked": false, "done": false },
-    { "id": 62, "name": "VOLCANO", "unlocked": false, "done": false }
+    { "id": 1, "name": "MEADOW", "unlocked": true, "done": false },
+    { "id": 2, "name": "FOREST", "unlocked": false, "done": false }
+
 ]

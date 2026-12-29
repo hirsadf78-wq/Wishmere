@@ -8,7 +8,9 @@ InjectStyle("/src/app/levelPage/page.css" , "level_page")
 
 let levels = [];
 let bg =[];
+
 export async function LevelPage(){
+
     const getLevels = await fetch("/src/mock/levels.json")
     levels = await getLevels.json();
 
@@ -19,12 +21,12 @@ export async function LevelPage(){
         <section class="LevelPage__bg addStyle">
             <section  class="level-holder">
                 ${
-                    levels.map(lv => levelB(lv))
+                    levels.map(lv => levelB(lv)).join('')
 
                 }
 
             </section>
-            ${backbutton(LandingPage,initLandingPageEffects)}
+            ${backbutton()}
 
         </section>
 
@@ -33,5 +35,6 @@ export async function LevelPage(){
 
 
 export function initLevelPage(){
+    UsebackbuttonEffect(LandingPage,initLandingPageEffects);
     secn(bg[1].bg,"LevelPage__bg")
 }

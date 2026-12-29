@@ -1,4 +1,42 @@
-.game-page canvas{
-    border: 1px solid red;
-    background-color: aquamarine;
+.stage {
+    position: relative;
+    width: 960px;
+    height: 540px;
+    overflow: hidden;
+    border: 4px solid #2b3a7e;
+    background: #0a0f26;
+    margin: 20px auto;
+
+}
+
+.world {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 540px;
+    width: 1900px;  
+        border: 4px solid #2b3a7e;
+            /* طول دنیا */
+
+    background: url("/src/assets/img/MAP/map-final-540.png") left top / auto 540px repeat-x;
+    will-change: transform;
+}
+
+.ground {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 40px;
+    background: red;
+    opacity: 0.2;
+}
+
+.player {
+    position: absolute;
+    left: 100px;
+    bottom: 110px;              /* ⭐ روی خط زمین */
+    width: 32px;
+    height: 48px;
+    background: #e63946;
 }

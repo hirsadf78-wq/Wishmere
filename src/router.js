@@ -7,8 +7,8 @@ import { UseInjectStyle } from "./utils/useinjecstyle.js";
 
 const root = document.getElementById("root");
 
-let sec = LevelPage;
-let init = initLevelPage;
+let sec = gamePage;
+let init = initGamePage;
 
 async function  routerPipeline() {
 

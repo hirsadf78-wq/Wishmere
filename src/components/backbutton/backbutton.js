@@ -1,7 +1,7 @@
 import { navigation } from "../../router.js";
 import { InjectStyle } from "../../utils/injectstyle.js";
 
-InjectStyle("/src/components/backbutton/backbutton.css" , "Back__button-style")
+InjectStyle("/src/components/backbutton/backbutton.css" , "Back_button-style")
 export function backbutton(){
     return`
          <button class="levels__back">← BACK</button>
