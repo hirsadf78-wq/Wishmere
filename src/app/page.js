@@ -1,7 +1,7 @@
 import { secn } from "../components/secn/secn.js";
 import{ showNgame,useShowgameeffects } from "./_components/showNgame.js";
 import { navigation } from "../router.js";
-import { gamePage , UseGameEffects } from "../gamePage/page.js";
+import { gamePage , initGamePage } from "./gamePage/page.js";
 
  let bgData = [];
 
@@ -28,8 +28,8 @@ export function initLandingPageEffects() {
     function goToGame() {
         if (started) return;   
         started = true;
-        music.play();
-        navigation(gamePage, UseGameEffects);
+        // music.play();
+        navigation(gamePage, initGamePage);
     }
     document.addEventListener("click", goToGame);
     document.addEventListener("keydown", goToGame);

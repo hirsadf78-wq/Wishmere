@@ -1,12 +1,13 @@
 
+import { gamePage,initGamePage} from "./app/gamePage/page.js";
 import {LandingPage,initLandingPageEffects} from "./app/page.js";
 
 import { UseInjectStyle } from "./utils/useinjecstyle.js";
 
 const root = document.getElementById("root");
 
-let sec = LandingPage;
-let init = initLandingPageEffects;
+let sec = gamePage;
+let init = initGamePage;
 
 async function  routerPipeline() {
 
