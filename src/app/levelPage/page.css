@@ -1,0 +1,13 @@
+.level-holder{
+    width: 55%;
+    height: 80%;
+    /* border: 5px solid white; */
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin:auto;
+
+}
+.LevelPage__bg{
+    padding-top: 100px;
+}

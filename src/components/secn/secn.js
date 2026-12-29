@@ -1,6 +1,6 @@
-export function secn(bg) {
+export function secn(bg,classSection) {
 
-    const section = document.querySelector(".secn");
+    const section = document.querySelector(`.${classSection}`);
 
     if (!section) return;
 

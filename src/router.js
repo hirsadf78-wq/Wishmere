@@ -1,6 +1,6 @@
 
-import { gamePage,initGamePage} from "./app/gamePage/page.js";
-import {LevelPage ,initLevelpage } from "./app/levelPage/page.js";
+import { gamePage,initGamePage} from "./app/game/page.js";
+import {LevelPage ,initLevelPage } from "./app/levelPage/page.js";
 import {LandingPage,initLandingPageEffects} from "./app/page.js";
 
 import { UseInjectStyle } from "./utils/useinjecstyle.js";
@@ -8,7 +8,7 @@ import { UseInjectStyle } from "./utils/useinjecstyle.js";
 const root = document.getElementById("root");
 
 let sec = LevelPage;
-let init = initLevelpage;
+let init = initLevelPage;
 
 async function  routerPipeline() {
 

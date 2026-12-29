@@ -1,0 +1,17 @@
+.levels-back {
+    font-family: inherit;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(238, 243, 255, .75);
+    background: rgba(16, 23, 51, .8);
+    border: 2px solid #3d4a85;
+    border-radius: 999px;
+    padding: 12px 26px;
+    cursor: pointer;
+    transition: border-color .18s, color .18s;
+}
+
+.levels-back:hover {
+    border-color: #6d8ce0;
+    color: #eef3ff;
+}
