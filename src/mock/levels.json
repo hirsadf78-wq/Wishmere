@@ -1,0 +1,8 @@
+[
+    { "id": 1, "name": "MEADOW", "unlocked": true, "done": true },
+    { "id": 2, "name": "FOREST", "unlocked": true, "done": false },
+    { "id": 3, "name": "CAVE", "unlocked": true, "done": false },
+    { "id": 4, "name": "DESERT", "unlocked": false, "done": false },
+    { "id": 5, "name": "SNOW", "unlocked": false, "done": false },
+    { "id": 6, "name": "VOLCANO", "unlocked": false, "done": false }
+]

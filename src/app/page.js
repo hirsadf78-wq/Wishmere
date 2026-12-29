@@ -31,6 +31,6 @@ export function initLandingPageEffects() {
         // music.play();
         navigation(gamePage, initGamePage);
     }
-    document.addEventListener("click", goToGame);
-    document.addEventListener("keydown", goToGame);
+    document.addEventListener("click", goToGame);{ once: true };
+    document.addEventListener("keydown", goToGame);{ once: true };
 }
