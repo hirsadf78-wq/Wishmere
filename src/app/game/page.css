@@ -6,7 +6,6 @@
     border: 4px solid #2b3a7e;
     background: #0a0f26;
     margin: 20px auto;
-
 }
 
 .world {
@@ -14,10 +13,8 @@
     top: 0;
     left: 0;
     height: 540px;
-    width: 1900px;  
-        border: 4px solid #2b3a7e;
-            /* طول دنیا */
-
+    width: 1900px;
+    border: 4px solid #2b3a7e;
     background: url("/src/assets/img/MAP/map-final-540.png") left top / auto 540px repeat-x;
     will-change: transform;
 }
@@ -34,51 +31,53 @@
 
 .player {
     position: absolute;
-    top: 400px;
-    width: 50px;
-    height: 95px;
-    background-image: url("/src/assets/img/hero-frames/1.png");
-    background-repeat: no-repeat;
-    background-size: contain;
-    image-rendering: pixelated;
-    border: 2px solid red;
-}
-
-/* ---------- پایه ---------- */
-.hero {
-    position: absolute;
-    width: 64px;
-    height: 112px;
+    width: 150px;
+    height: 200px;
+    bottom: 40px;  
 
     background-repeat: no-repeat;
-    background-position: bottom center;   /* ⭐ پاها هم‌تراز */
-    background-size: contain;
+    background-position: bottom center;
+    background-size: 100% 100%;
 
-    image-rendering: pixelated;
+
+    border: none;
 }
 
-/* ---------- ایستاده (۱ و ۲) ---------- */
 @keyframes hero-idle {
-    0%,  49.99% { background-image: url("/src/assets/img/hero-frames/1.png"); }
-    50%, 100%   { background-image: url("/src/assets/img/hero-frames/2.png"); }
+       0.0%,  12.49% { background-image: url("/src/assets/img/hero-frames/1.png"); }
+      12.5%,  24.99% { background-image: url("/src/assets/img/hero-frames/2.png"); }
+      25.0%,  37.49% { background-image: url("/src/assets/img/hero-frames/3.png"); }
+      37.5%,  49.99% { background-image: url("/src/assets/img/hero-frames/4.png"); }
+      50.0%,  62.49% { background-image: url("/src/assets/img/hero-frames/5.png"); }
+      62.5%,  74.99% { background-image: url("/src/assets/img/hero-frames/6.png"); }
+      75.0%,  87.49% { background-image: url("/src/assets/img/hero-frames/7.png"); }
+      87.5%, 100.00% { background-image: url("/src/assets/img/hero-frames/8.png"); }
 }
-.hero--idle { animation: hero-idle 900ms infinite; }
 
-/* ---------- راه رفتن (۳ تا ۶) ---------- */
 @keyframes hero-walk {
-    0%,  24.99% { background-image: url("/src/assets/img/hero-frames/3.png"); }
-    25%, 49.99% { background-image: url("/src/assets/img/hero-frames/4.png"); }
-    50%, 74.99% { background-image: url("/src/assets/img/hero-frames/5.png"); }
-    75%, 100%   { background-image: url("/src/assets/img/hero-frames/6.png"); }
+       0.0%,  12.49% { background-image: url("/src/assets/img/hero-frames/9.png");  }
+      12.5%,  24.99% { background-image: url("/src/assets/img/hero-frames/10.png"); }
+      25.0%,  37.49% { background-image: url("/src/assets/img/hero-frames/11.png"); }
+      37.5%,  49.99% { background-image: url("/src/assets/img/hero-frames/12.png"); }
+      50.0%,  62.49% { background-image: url("/src/assets/img/hero-frames/13.png"); }
+      62.5%,  74.99% { background-image: url("/src/assets/img/hero-frames/14.png"); }
+      75.0%,  87.49% { background-image: url("/src/assets/img/hero-frames/15.png"); }
+      87.5%, 100.00% { background-image: url("/src/assets/img/hero-frames/16.png"); }
 }
-.hero--walk { animation: hero-walk 440ms infinite; }
 
-/* ---------- پرش (۷ — ثابت) ---------- */
+.hero--idle {
+    animation: hero-idle 1000ms infinite;
+}
+
+.hero--walk {
+    animation: hero-walk 250ms infinite;
+}
+
 .hero--jump {
-    background-image: url("/src/assets/img/hero-frames/7.png");
+    background-image: url("/src/assets/img/hero-frames/17.png");
     animation: none;
 }
 
-/* ---------- کلاس‌ها ---------- */
-.hero--idle { animation: hero-idle 1s infinite; }
-.hero--walk { animation: hero-walk .44s steps(4) infinite; }
+.hero--left {
+    transform: scaleX(-1);
+}

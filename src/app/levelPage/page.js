@@ -1,7 +1,9 @@
 import { backbutton , UsebackbuttonEffect} from "../../components/backbutton/backbutton.js";
 import { levelB } from "../../components/levelButton/levelB.js";
 import { secn } from "../../components/secn/secn.js"
+import { navigation } from "../../router.js";
 import { InjectStyle } from "../../utils/injectstyle.js";
+import { initGamePage , gamePage } from "../game/page.js";
 import { initLandingPageEffects, LandingPage } from "../page.js";
 
 InjectStyle("/src/app/levelPage/page.css" , "level_page")
@@ -37,4 +39,11 @@ export async function LevelPage(){
 export function initLevelPage(){
     UsebackbuttonEffect(LandingPage,initLandingPageEffects);
     secn(bg[1].bg,"LevelPage__bg")
+
+    document.addEventListener("click" , e => {
+        const id = e.target.getAttribute("data-level");
+
+        if(id == 1) navigation(gamePage,initGamePage)
+            console.log(id)
+    })
 }
