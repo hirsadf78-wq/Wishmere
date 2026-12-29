@@ -17,11 +17,13 @@ export function gamePage(){
 
    export function initGamePage(){
     const player = document.getElementById("player");
+    const world = document.getElementById("world");
+if (!world) return;
 if (!player) return;
 
 let px = 500;          // موقعیت افقی
 const SPEED = 10;       // سرعت
-let camX = 5;
+let camX = 0;
 
 const keys = { left: false, right: false };
 
@@ -46,7 +48,7 @@ function update() {
     if (px > 1840)  px = 1840;            // از دنیا بیرون نره
 
     // دوربین دنبال بازیکن
-    camX = px - 400;
+    camX = px - 650;
     if (camX < 0) camX = 0;
     if (camX > 920) camX = 920;
 
