@@ -29,18 +29,30 @@
     opacity: 0.2;
 }
 
+.platform {
+    position: absolute;
+    background:
+        repeating-linear-gradient(90deg, #63432b 0 6px, #573a25 6px 12px);
+    border-top: 5px solid #9c7048;
+    border-bottom: 7px solid #241812;
+    box-shadow:
+        inset 2px 0 0 #1c120c,
+        inset -2px 0 0 #1c120c,
+        0 5px 0 rgba(0, 0, 0, 0.25);
+}
+
 .player {
     position: absolute;
     width: 150px;
     height: 200px;
-    bottom: 40px;  
-
+    bottom: 40px;
+    border: 10px solid red;
     background-repeat: no-repeat;
     background-position: bottom center;
     background-size: 100% 100%;
 
-
     border: none;
+    z-index: 5;
 }
 
 @keyframes hero-idle {
