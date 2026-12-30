@@ -1,5 +1,6 @@
 
 import { InjectStyle } from "../../utils/injectstyle.js";
+import { portal , UsePortalEffects } from "./_components/portal.js";
 
 InjectStyle("/src/app/game/page.css", "gapePage-style");
 
@@ -10,6 +11,9 @@ const PLATFORMS = [
     { x: 1400, y: 110, w: 160, h: 22 },
     { x: 1000, y: 190, w: 460, h: 100 },
 ];
+const portall = [
+    {x :1600 }
+]
 
 export function gamePage() {
     return `
@@ -26,6 +30,8 @@ export function gamePage() {
                             height:${p.h}px">
                         </div>
                     `).join("")}
+
+                    ${portal()}
 
                     <div class="player hero--idle" id="player"></div>
                 </div>
@@ -205,4 +211,5 @@ if (onGround == true && py > 0) {
     }
 
     loop();
+    UsePortalEffects(portall.x,40);
 }

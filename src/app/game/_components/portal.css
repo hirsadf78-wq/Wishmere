@@ -1,0 +1,9 @@
+.portal{
+    background: url(/src/assets/img/portal.png) no-repeat bottom;   
+    background-size: contain;
+    /* border: 2px solid red; */
+    width: 200px;
+    height: 200px;
+    position: absolute;
+
+}
