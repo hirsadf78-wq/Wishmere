@@ -1,6 +1,6 @@
 
 import { InjectStyle } from "../../utils/injectstyle.js";
-import { Alert } from "./_components/Alert/Alert.js";
+import { Alert , showAlert  } from "./_components/Alert/Alert.js";
 import { portal , UsePortalEffects } from "./_components/portal.js";
 
 InjectStyle("/src/app/game/page.css", "gapePage-style");
@@ -37,6 +37,7 @@ export function gamePage() {
                     <div class="player hero--idle" id="player"></div>
                 </div>
             </div>
+            ${Alert()}
         </section>
     `;
 }
@@ -47,7 +48,8 @@ export function initGamePage() {
     const world = document.getElementById("world");
 
     if (!player || !world) return;
-
+    let won = false;
+    let opacityCH = false;
     let px = 500;
     let py = 0;
     let vy = 0;
@@ -173,11 +175,11 @@ if (onGround == true && py > 0) {
         onGround = false;
     }
 }
+    if(opacityCH) player.style.opacity = 0;
 
         player.classList.toggle("hero--jump", !onGround);
         player.classList.toggle("hero--walk", onGround && moving);
         player.classList.toggle("hero--idle", onGround && !moving);
-
         player.classList.toggle("hero--left", facing === -1);
 
         if (onGround && moving) {
@@ -199,7 +201,9 @@ if (onGround == true && py > 0) {
         if(px >= portall[0].x && px <= portall[0].x + portall[0].w - 100 && py <= portall[0].y)
         {
             px = portall[0].x;
-            Alert({level : 1 , isWin : true});
+            won = true;
+            opacityCH = true;
+            showAlert("YOU WIN", "LEVEL 1 COMPLETE");
         }
 
         camX = Math.max(0, Math.min(px - 250, 920));
@@ -214,7 +218,7 @@ if (onGround == true && py > 0) {
     }
 
     function loop() {
-        update();
+       if(!won) update();
         draw();
         requestAnimationFrame(loop);
     }
