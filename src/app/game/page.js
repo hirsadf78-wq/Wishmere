@@ -3,7 +3,7 @@ import { Alert, showAlert } from "./_components/Alert/Alert.js";
 import { portal, UsePortalEffects } from "./_components/portal.js";
 import { navigation } from "../../router.js";
 import { LevelPage, initLevelPage } from "../levelPage/page.js";
-
+import { playSfx } from "../../utils/sfx.js";
 InjectStyle("/src/app/game/page.css", "gapePage-style");
 
 let currentLevelId = 1;
@@ -121,8 +121,8 @@ export function initGamePage() {
 
     const SPEED = 8;
     const RUN_SPEED = 10;
-    const GRAVITY = 1.3;
-    const JUMP_POWER = 20;
+    const GRAVITY = 1.5;
+    const JUMP_POWER = 19;
 
     const keys = {
         left: false,
@@ -147,6 +147,7 @@ export function initGamePage() {
         if (e.key === " " || e.key === "ArrowUp" || e.key === "w") {
             if (onGround) {
                 vy = JUMP_POWER;
+                playSfx("jump", 0.25);
                 onGround = false;
             }
             e.preventDefault();
@@ -265,10 +266,19 @@ export function initGamePage() {
             player.style.animationDuration = "";
         }
 
+         player.addEventListener("animationiteration", () => {
+
+            if (player.classList.contains("hero--walk")) {
+                playSfx("step", 0.15);
+            }
+        });
+
         if (px >= portalX && px <= portalX + portalW - 100 && py <= gy) {
             px = portalX;
             won = true;
             player.style.opacity = 0;
+            
+            playSfx("win", 0.35);
             showAlert("YOU WIN", "LEVEL " + level.id + " COMPLETE");
         }
 
@@ -324,6 +334,9 @@ export function initGamePage() {
             navigation(LevelPage, initLevelPage);
         });
     }
+
+
+   
 
     loop();
 }

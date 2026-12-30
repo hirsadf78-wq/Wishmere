@@ -40,12 +40,18 @@ export function initLevelPage(){
     UsebackbuttonEffect(LandingPage,initLandingPageEffects);
     secn(bg[1].bg,"LevelPage__bg")
 
-    document.addEventListener("click" , e => {
-        const id = e.target.getAttribute("data-level");
+    document.addEventListener("click", e => {
 
-        if (id) {
-            setLevel(Number(id));
-            navigation(gamePage, initGamePage);
-        }
-    })
+    const card = e.target.closest(".level-card");
+    if (!card) return;
+
+    const id = card.getAttribute("data-level");
+
+    if (id) {
+        setLevel(Number(id));
+        navigation(gamePage, initGamePage);
+    }
+});
+
+   
 }
