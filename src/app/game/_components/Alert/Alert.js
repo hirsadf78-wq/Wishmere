@@ -8,7 +8,11 @@ export function Alert() {
             <div class="alert__box">
                 <h2 class="alert__title" id="alert-title">YOU WIN</h2>
                 <p class="alert__text" id="alert-text">LEVEL 1</p>
-            </div>
+
+                <div class="alert__buttons">
+                    <button class="alert__btn" id="alert-menu">LEVELS</button>
+                    <button class="alert__btn" id="alert-next">NEXT</button>
+                </div>
         </div>
     `
 }

@@ -1,5 +1,35 @@
 [
-    { "id": 1, "name": "MEADOW", "unlocked": true, "done": false },
-    { "id": 2, "name": "FOREST", "unlocked": true, "done": false }
+    {
+        "id": 1,
+        "name": "MEADOW",
+        "unlocked": true,
+        "done": false,
 
+        "map": "MAP/map-final-540.png",
+        "worldWidth": 1900,
+        "ground": { "height": 40 },
+
+        "start": 500,
+        "portal": { "x": 1700, "y": 40, "w": 200, "h": 200 },
+        "platforms": [
+            { "x": 620,  "y": 70,  "w": 160, "h": 22 },
+            { "x": 820,  "y": 180, "w": 160, "h": 42 }
+        ]
+    },
+    {
+        "id": 2,
+        "name": "FOREST",
+        "unlocked": true,
+        "done": false,
+
+        "map": "MAP/map-joined-540.png",
+        "worldWidth": 2400,
+        "ground": { "height": 40 },
+
+        "start": 300,
+        "portal": { "x": 2200, "y": 40, "w": 200, "h": 200 },
+        "platforms": [
+            { "x": 500, "y": 60, "w": 140, "h": 22 }
+        ]
+    }
 ]

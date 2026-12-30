@@ -1,36 +1,68 @@
-
 import { InjectStyle } from "../../utils/injectstyle.js";
-import { Alert , showAlert  } from "./_components/Alert/Alert.js";
-import { portal , UsePortalEffects } from "./_components/portal.js";
+import { Alert, showAlert } from "./_components/Alert/Alert.js";
+import { portal, UsePortalEffects } from "./_components/portal.js";
+import { navigation } from "../../router.js";
+import { LevelPage, initLevelPage } from "../levelPage/page.js";
 
 InjectStyle("/src/app/game/page.css", "gapePage-style");
 
-const PLATFORMS = [
-    { x: 620, y: 70, w: 160, h: 22 },
-    { x: 820, y: 180, w: 160, h: 42 },
-    { x: 1020, y: 250, w: 260, h: 32 },
-    { x: 1220, y: 350, w: 260, h: 32 },
+let currentLevelId = 1;
 
-];
-const portall = [
-    {x :1700, y : 40 , h : 200, w : 200 }
-]
+export function setLevel(id) {
+    currentLevelId = id;
+}
 
-export function gamePage() {
+let level = null;
+
+export async function gamePage() {
+
+    const res = await fetch("/src/mock/levels.json");
+    const allLevels = await res.json();
+
+    level = allLevels[0];
+
+    for (let i = 0; i < allLevels.length; i++) {
+        if (allLevels[i].id == currentLevelId) {
+            level = allLevels[i];
+        }
+    }
+
+    let worldWidth = 1900;
+    if (level.worldWidth) {
+        worldWidth = level.worldWidth;
+    }
+
+    let map = "MAP/map-final-540.png";
+    if (level.map) {
+        map = level.map;
+    }
+
+    let gy = 40;
+    if (level.ground) {
+        gy = level.ground.height;
+    }
+
+    let platforms = [];
+    if (level.platforms) {
+        platforms = level.platforms;
+    }
+
+    let platformHtml = "";
+
+    for (let i = 0; i < platforms.length; i++) {
+
+        const p = platforms[i];
+
+        platformHtml += '<div class="platform" style="left:' + p.x + 'px; bottom:' + (gy + p.y - p.h) + 'px; width:' + p.w + 'px; height:' + p.h + 'px"></div>';
+    }
+
     return `
         <section class="game-page">
             <div class="stage" id="stage">
-                <div class="world" id="world">
-                    <div class="ground" id="ground"></div>
+                <div class="world" id="world" style="width:${worldWidth}px; background-image:url('/src/assets/img/${map}'); background-size:auto 540px; background-repeat:repeat-x;">
+                    <div class="ground" id="ground" style="height:${gy}px"></div>
 
-                    ${PLATFORMS.map(p => `
-                        <div class="platform"
-                            style="left:${p.x}px;
-                            bottom:${40 + p.y - p.h}px;
-                            width:${p.w}px;
-                            height:${p.h}px">
-                        </div>
-                    `).join("")}
+                    ${platformHtml}
 
                     ${portal()}
 
@@ -48,20 +80,47 @@ export function initGamePage() {
     const world = document.getElementById("world");
 
     if (!player || !world) return;
-    let won = false;
-    let opacityCH = false;
+
+    let gy = 40;
+    if (level.ground) {
+        gy = level.ground.height;
+    }
+
+    let worldWidth = 1900;
+    if (level.worldWidth) {
+        worldWidth = level.worldWidth;
+    }
+
+    let platforms = [];
+    if (level.platforms) {
+        platforms = level.platforms;
+    }
+
+    let portalX = 1700;
+    let portalW = 200;
+    let portalH = 200;
+
+    if (level.portal) {
+        portalX = level.portal.x;
+        portalW = level.portal.w;
+        portalH = level.portal.h;
+    }
+
     let px = 500;
+    if (level.start) {
+        px = level.start;
+    }
+
     let py = 0;
     let vy = 0;
-
     let camX = 0;
     let facing = 1;
     let lastDur = 0;
-
     let onGround = true;
+    let won = false;
 
-    const SPEED = 5;
-    const RUN_SPEED = 8;
+    const SPEED = 8;
+    const RUN_SPEED = 10;
     const GRAVITY = 1.3;
     const JUMP_POWER = 20;
 
@@ -73,14 +132,17 @@ export function initGamePage() {
 
     document.addEventListener("keydown", e => {
 
-        if (e.key === "ArrowLeft" || e.key === "a")
+        if (e.key === "ArrowLeft" || e.key === "a") {
             keys.left = true;
+        }
 
-        if (e.key === "ArrowRight" || e.key === "d")
+        if (e.key === "ArrowRight" || e.key === "d") {
             keys.right = true;
+        }
 
-        if (e.key === "Shift")
+        if (e.key === "Shift") {
             keys.run = true;
+        }
 
         if (e.key === " " || e.key === "ArrowUp" || e.key === "w") {
             if (onGround) {
@@ -90,25 +152,33 @@ export function initGamePage() {
             e.preventDefault();
         }
 
-        if (e.key.startsWith("Arrow"))
+        if (e.key.startsWith("Arrow")) {
             e.preventDefault();
+        }
     });
 
     document.addEventListener("keyup", e => {
 
-        if (e.key === "ArrowLeft" || e.key === "a")
+        if (e.key === "ArrowLeft" || e.key === "a") {
             keys.left = false;
+        }
 
-        if (e.key === "ArrowRight" || e.key === "d")
+        if (e.key === "ArrowRight" || e.key === "d") {
             keys.right = false;
+        }
 
-        if (e.key === "Shift")
+        if (e.key === "Shift") {
             keys.run = false;
+        }
     });
 
     function update() {
 
-        const speed = keys.run ? RUN_SPEED : SPEED;
+        let speed = SPEED;
+        if (keys.run) {
+            speed = RUN_SPEED;
+        }
+
         let moving = false;
 
         if (keys.left) {
@@ -123,11 +193,17 @@ export function initGamePage() {
             facing = 1;
         }
 
-        px = Math.max(0, Math.min(px, 1750));
+        if (px < 0) {
+            px = 0;
+        }
 
-        let oldPy = py;
+        if (px > worldWidth - 150) {
+            px = worldWidth - 150;
+        }
 
-        if (!onGround) {
+        const oldPy = py;
+
+        if (onGround == false) {
             vy -= GRAVITY;
             py += vy;
         }
@@ -140,15 +216,11 @@ export function initGamePage() {
 
         if (onGround == false && vy <= 0) {
 
-            for (const p of PLATFORMS) {
+            for (let i = 0; i < platforms.length; i++) {
 
-                if (
-                    px + 115 > p.x &&
-                    px + 35 < p.x + p.w &&
-                    oldPy >= p.y &&
-                    py <= p.y
-                ) {
+                const p = platforms[i];
 
+                if (px + 115 > p.x && px + 35 < p.x + p.w && oldPy >= p.y && py <= p.y) {
                     py = p.y;
                     vy = 0;
                     onGround = true;
@@ -156,26 +228,23 @@ export function initGamePage() {
             }
         }
 
-if (onGround == true && py > 0) {
+        if (onGround == true && py > 0) {
 
-    let standing = false;
+            let standing = false;
 
-    for (const p of PLATFORMS) {
+            for (let i = 0; i < platforms.length; i++) {
 
-        if (
-            px + 115 > p.x &&
-            px + 35 < p.x + p.w &&
-            py == p.y
-        ) {
-            standing = true;
+                const p = platforms[i];
+
+                if (px + 115 > p.x && px + 35 < p.x + p.w && py == p.y) {
+                    standing = true;
+                }
+            }
+
+            if (standing == false) {
+                onGround = false;
+            }
         }
-    }
-
-    if (standing == false) {
-        onGround = false;
-    }
-}
-    if(opacityCH) player.style.opacity = 0;
 
         player.classList.toggle("hero--jump", !onGround);
         player.classList.toggle("hero--walk", onGround && moving);
@@ -196,33 +265,65 @@ if (onGround == true && py > 0) {
             player.style.animationDuration = "";
         }
 
-
-        // پورتال 
-        if(px >= portall[0].x && px <= portall[0].x + portall[0].w - 100 && py <= portall[0].y)
-        {
-            px = portall[0].x;
+        if (px >= portalX && px <= portalX + portalW - 100 && py <= gy) {
+            px = portalX;
             won = true;
-            opacityCH = true;
-            showAlert("YOU WIN", "LEVEL 1 COMPLETE");
+            player.style.opacity = 0;
+            showAlert("YOU WIN", "LEVEL " + level.id + " COMPLETE");
         }
 
-        camX = Math.max(0, Math.min(px - 250, 920));
+        camX = px - 250;
+
+        if (camX < 0) {
+            camX = 0;
+        }
+
+        if (camX > worldWidth - 960) {
+            camX = worldWidth - 960;
+        }
     }
 
     function draw() {
 
         player.style.left = px + "px";
-        player.style.bottom = (40 + py) + "px";
+        player.style.bottom = (gy + py) + "px";
 
         world.style.transform = `translateX(${-camX}px)`;
     }
 
     function loop() {
-       if(!won) update();
+
+        if (!won) {
+            update();
+        }
+
         draw();
+
         requestAnimationFrame(loop);
     }
 
+    UsePortalEffects({
+        x: portalX,
+        y: gy,
+        w: portalW,
+        h: portalH
+    });
+
+    const nextBtn = document.getElementById("alert-next");
+    const menuBtn = document.getElementById("alert-menu");
+
+    if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+            setLevel(level.id + 1);
+            navigation(gamePage, initGamePage);
+        });
+    }
+
+    if (menuBtn) {
+        menuBtn.addEventListener("click", () => {
+            navigation(LevelPage, initLevelPage);
+        });
+    }
+
     loop();
-    UsePortalEffects(portall[0]);
 }

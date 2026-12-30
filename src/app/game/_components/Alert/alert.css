@@ -52,3 +52,9 @@
     transform: translateY(4px);
     box-shadow: 0 2px 0 #b8912f;
 }
+
+.alert__buttons {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+}
