@@ -1,18 +1,19 @@
 
 import { InjectStyle } from "../../utils/injectstyle.js";
+import { Alert } from "./_components/Alert/Alert.js";
 import { portal , UsePortalEffects } from "./_components/portal.js";
 
 InjectStyle("/src/app/game/page.css", "gapePage-style");
 
 const PLATFORMS = [
     { x: 620, y: 70, w: 160, h: 22 },
-    { x: 860, y: 115, w: 150, h: 22 },
-    { x: 1120, y: 70, w: 170, h: 22 },
-    { x: 1400, y: 110, w: 160, h: 22 },
-    { x: 1000, y: 190, w: 460, h: 100 },
+    { x: 820, y: 180, w: 160, h: 42 },
+    { x: 1020, y: 250, w: 260, h: 32 },
+    { x: 1220, y: 350, w: 260, h: 32 },
+
 ];
 const portall = [
-    {x :1600 }
+    {x :1700, y : 40 , h : 200, w : 200 }
 ]
 
 export function gamePage() {
@@ -193,6 +194,14 @@ if (onGround == true && py > 0) {
             player.style.animationDuration = "";
         }
 
+
+        // پورتال 
+        if(px >= portall[0].x && px <= portall[0].x + portall[0].w - 100 && py <= portall[0].y)
+        {
+            px = portall[0].x;
+            Alert({level : 1 , isWin : true});
+        }
+
         camX = Math.max(0, Math.min(px - 250, 920));
     }
 
@@ -211,5 +220,5 @@ if (onGround == true && py > 0) {
     }
 
     loop();
-    UsePortalEffects(portall.x,40);
+    UsePortalEffects(portall[0]);
 }

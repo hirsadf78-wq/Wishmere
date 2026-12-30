@@ -9,11 +9,13 @@ export function portal(){
     `
 }
 
-export function UsePortalEffects(x,h){
+export function UsePortalEffects(props){
     const portal = document.querySelector(".portal");
 
-    portal.style.left = `${x}px`;
-     portal.style.bottom = `${h}px`;
+     portal.style.left = `${props.x}px`;
+     portal.style.bottom = `${props.y}px`;
+     portal.style.height = `${props.h}px`;
+     portal.style.width = `${props.w}px`;
 
 
 }
